@@ -46,6 +46,15 @@
 
     --nav-height: 74px;
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Assombrissement des images de fond des pages intérieures (.page-bg-overlay)
+       0 = image intacte, 1 = écran noir. À régler ici, en un seul endroit.
+       Historique : en ligne 0.52 / 0.28 / 0.42 -> allégé 0.36 / 0.12 / 0.18
+       -> allégé++ le 25/12/2026 : 0.20 / 0.04 / 0.07 (images presque intactes,
+       il reste juste un voile en haut derrière le titre blanc). */
+    --bg-overlay-top: 0.20;
+    --bg-overlay-mid: 0.04;
+    --bg-overlay-bottom: 0.07;
 }
 
 /* ==========================================================================
@@ -106,15 +115,17 @@ button, input, textarea, select {
     will-change: transform;
 }
 
+/* Voile qui assombrit l'image de fond (.page-bg) de TOUTES les pages intérieures.
+   Pour changer son intensité : modifiez --bg-overlay-* dans :root ci-dessus. */
 .page-bg-overlay {
     position: fixed;
     inset: 0;
     z-index: -1;
     background:
         linear-gradient(180deg,
-            rgba(16, 30, 21, 0.52) 0%,
-            rgba(16, 30, 21, 0.28) 35%,
-            rgba(16, 30, 21, 0.42) 100%);
+            rgba(16, 30, 21, var(--bg-overlay-top)) 0%,
+            rgba(16, 30, 21, var(--bg-overlay-mid)) 35%,
+            rgba(16, 30, 21, var(--bg-overlay-bottom)) 100%);
     pointer-events: none;
 }
 
@@ -525,7 +536,7 @@ button, input, textarea, select {
     color: rgba(255, 255, 255, 0.92);
     max-width: 680px;
     margin: 0 auto;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55), 0 2px 16px rgba(0, 0, 0, 0.75);
     font-weight: 400;
 }
 
